@@ -11,3 +11,9 @@ When writing Danish, keep English technical terms in plain English form. Never a
 ## Devcontainers
 
 In a devcontainer I always use `/xyz` as the workspace folder, whatever the project is. Assume the project root is `/xyz` for paths, `${workspaceFolder}`, mounts in devcontainer.json and docker-compose, and docs. Personal files such as dotfiles live in `~`, not in `/xyz`.
+
+## My setup
+
+- Host: Arch Linux with GNOME. GNOME can capture keyboard shortcuts before they reach VS Code. Install host packages with `pacman` (or an AUR helper).
+- I usually work inside a devcontainer whose base image is Debian. Inside the container, install packages with `apt`. Keep host and container apart: windows, shortcuts and fonts belong to the host, while the shell and the tools run in the container.
+- Do not give macOS instructions (Homebrew, Cmd keys, `/Applications`) unless I ask. Old macOS leftovers in my dotfiles do not mean I use macOS.
