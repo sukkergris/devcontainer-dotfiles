@@ -29,6 +29,12 @@ vim.opt.splitright = true         -- Open new vertical splits to the right of th
 vim.opt.inccommand = "split"      -- Show replacements for commands like :s/.../.../ live in a preview split
 vim.opt.wildmenu = true           -- Enable an enhanced menu for command-line completion (when pressing Tab)
 
+-- Cursor visibility
+vim.opt.cursorline = true         -- Highlight the whole line the cursor is on
+vim.opt.cursorlineopt = "both"    -- ...and its line number
+vim.opt.guicursor = "a:ver25-blinkon0"
+                                  -- Steady pipe in all modes (width set by terminal.integrated.cursorWidth in VS Code)
+
 -- File Searching Paths (for commands like :find, gf)
 vim.opt.path:append("**")         -- Enable recursive search in current dir and subdirs for file-finding commands
 vim.opt.path:append("**/.devcontainer/**") -- Also recursively search within the .devcontainer directory (relative to paths searched by default)
