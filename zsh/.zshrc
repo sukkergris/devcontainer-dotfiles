@@ -113,7 +113,6 @@ plugins=(git vi-mode)
 
 # VS-Code
 export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
-# source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 export PATH="$PATH:$HOME/.dotnet/tools"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -151,3 +150,16 @@ fi
 if command -v task &> /dev/null; then
     source <(task --completion zsh)
 fi
+
+# Autosuggestions (gray suggestions from history)
+for p in /usr/share /opt/homebrew/share; do
+  [ -f "$p/zsh-autosuggestions/zsh-autosuggestions.zsh" ] \
+    && source "$p/zsh-autosuggestions/zsh-autosuggestions.zsh" && break
+done
+
+# Syntax highlighting: must be sourced last
+for p in /usr/share /opt/homebrew/share; do
+  [ -f "$p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] \
+    && source "$p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" && break
+done
+unset p
