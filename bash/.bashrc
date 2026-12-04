@@ -5,6 +5,13 @@
 # for examples
 EXTERNAL_TOOLS="$HOME/.scripts/external-tools.sh"
 [ -f "$EXTERNAL_TOOLS" ] && source "$EXTERNAL_TOOLS"
+# Enable programmable completion (bash-completion package) in interactive shells.
+# Loaded before shell-common, so 30-kubectl.common can use _get_comp_words_by_ref.
+if [[ $- == *i* ]] && ! shopt -oq posix && [ -f /usr/share/bash-completion/bash_completion ]; then
+    # shellcheck source=/dev/null
+    . /usr/share/bash-completion/bash_completion
+fi
+
 # Load all files from ~/.config/shell-common/ if the directory exists.
 if [ -d "$HOME/.config/shell-common" ]; then
     shopt -s nullglob
@@ -114,13 +121,6 @@ fi
 
 # Set keybindings to vim (from File 1)
 set -o vi
-
-# Enable programmable completion features (you don't need to enable
-# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
-# sources /etc/bash.bashrc).
-#if [ -f /etc/bash_completion ] && ! shopt -oq posix; then
-#    . /etc/bash_completion
-#fi
 
 if command -v task &> /dev/null; then
     # shellcheck disable=SC1090

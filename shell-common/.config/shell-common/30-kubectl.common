@@ -1,0 +1,18 @@
+# kubectl: Tab completion, shared by bash and zsh
+# kubectl itself comes from the devcontainer image, not from these dotfiles
+command -v kubectl > /dev/null 2>&1 || return 0
+
+# Only interactive shells need completion (bash sources this file before its interactive check)
+case $- in
+  *i*) ;;
+  *) return 0 ;;
+esac
+
+# zsh: oh-my-zsh has already run compinit
+if [ -n "$ZSH_VERSION" ]; then
+  source <(kubectl completion zsh)
+# bash: kubectl's script needs _get_comp_words_by_ref from the bash-completion package.
+# Without it, Tab prints "command not found", so skip it and keep the default completion.
+elif [ -n "$BASH_VERSION" ] && declare -F _get_comp_words_by_ref > /dev/null; then
+  source <(kubectl completion bash)
+fi
