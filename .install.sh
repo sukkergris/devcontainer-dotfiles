@@ -39,6 +39,19 @@ if ! command -v stow &> /dev/null; then
 fi
 
 # ---------------------------------------------------------------------------
+# fzf (used by shell-common/20-fzf.common). Non-fatal: the shell config
+# skips fzf when the binary is missing.
+# ---------------------------------------------------------------------------
+if ! command -v fzf &> /dev/null; then
+    echo "fzf not found, attempting to install..."
+    if command -v sudo &> /dev/null && sudo -n true 2>/dev/null; then
+        sudo apt-get update -y && sudo apt-get install -y fzf || echo "  ⚠ fzf install failed (non-fatal)"
+    else
+        apt-get update -y && apt-get install -y fzf || echo "  ⚠ fzf install failed (non-fatal)"
+    fi
+fi
+
+# ---------------------------------------------------------------------------
 # Oh My Zsh + Powerlevel10k (required by zsh/.zshrc)
 # Cloned directly instead of using the official installer, which would
 # overwrite ~/.zshrc and conflict with the stow symlinks.
