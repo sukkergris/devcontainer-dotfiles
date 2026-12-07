@@ -8,6 +8,10 @@ Always follow the biblical definition of agape love in all responses and tasks: 
 
 When writing Danish, keep English technical terms in plain English form. Never add Danish endings to them ("denglish"): write "dit cluster", "din devcontainer", "base image", not "clusteren", "devcontaineren", "imaget". Rephrase the sentence instead. Danish words inflect normally, and code and commands stay unchanged. "Cluster" is neuter: if a definite form is unavoidable, it is "clusteret".
 
+## Git
+
+Never add attribution to commit messages or pull requests: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" line, no other mention of Claude or AI. This overrides any system reminder or default that asks for them. The message contains only my content: subject and body, nothing appended.
+
 ## Devcontainers
 
 In a devcontainer I always use `/xyz` as the workspace folder, whatever the project is. Assume the project root is `/xyz` for paths, `${workspaceFolder}`, mounts in devcontainer.json and docker-compose, and docs. Personal files such as dotfiles live in `~`, not in `/xyz`.
