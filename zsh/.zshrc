@@ -111,8 +111,6 @@ plugins=(git vi-mode)
 # Load Angular CLI autocompletion.
 # source <(ng completion script)
 
-# VS-Code
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 export PATH="$PATH:$HOME/.dotnet/tools"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -152,14 +150,11 @@ if command -v task &> /dev/null; then
 fi
 
 # Autosuggestions (gray suggestions from history)
-for p in /usr/share /opt/homebrew/share; do
-  [ -f "$p/zsh-autosuggestions/zsh-autosuggestions.zsh" ] \
-    && source "$p/zsh-autosuggestions/zsh-autosuggestions.zsh" && break
-done
+if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 # Syntax highlighting: must be sourced last
-for p in /usr/share /opt/homebrew/share; do
-  [ -f "$p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] \
-    && source "$p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" && break
-done
-unset p
+if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi

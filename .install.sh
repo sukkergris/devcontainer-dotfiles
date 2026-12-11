@@ -84,7 +84,7 @@ done
 # Stow each package individually so one conflict doesn't block the rest
 # ---------------------------------------------------------------------------
 # Packages only useful on specific platforms or that require special handling
-SKIP_ALWAYS=""          # e.g. "brew kitty" for Linux-only containers
+SKIP_ALWAYS=""          # e.g. "kitty" for host-only packages
 WARN_IF_FAIL="dotnet"   # dotnet/.dotnet is empty; skip silently if ~/.dotnet exists
 
 ERRORS=0
