@@ -32,8 +32,14 @@ vim.opt.wildmenu = true           -- Enable an enhanced menu for command-line co
 -- Cursor visibility
 vim.opt.cursorline = true         -- Highlight the whole line the cursor is on
 vim.opt.cursorlineopt = "both"    -- ...and its line number
-vim.opt.guicursor = "a:ver25-blinkon0"
-                                  -- Steady pipe in all modes (width set by terminal.integrated.cursorWidth in VS Code)
+vim.opt.cursorcolumn = true       -- Highlight the cursor's column too: a crosshair Neovim draws itself,
+                                  -- so the position shows even when the terminal's own cursor doesn't
+                                  -- (VS Code's terminal can draw it invisibly, see terminalCursor.* settings)
+vim.opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20"
+                                  -- Block in normal/visual, pipe in insert, underline in replace.
+                                  -- The terminal draws the cursor: in VS Code its color is
+                                  -- terminalCursor.foreground and the pipe's width is
+                                  -- terminal.integrated.cursorWidth (the 25 here is ignored).
 
 -- File Searching Paths (for commands like :find, gf)
 vim.opt.path:append("**")         -- Enable recursive search in current dir and subdirs for file-finding commands
