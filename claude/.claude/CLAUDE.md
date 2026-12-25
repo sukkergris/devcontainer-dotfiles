@@ -14,7 +14,7 @@ Never add attribution to commit messages or pull requests: no `Co-Authored-By: C
 
 ## Devcontainers
 
-In a devcontainer I always use `/xyz` as the workspace folder, whatever the project is. Assume the project root is `/xyz` for paths, `${workspaceFolder}`, mounts in devcontainer.json and docker-compose, and docs. Personal files such as dotfiles live in `~`, not in `/xyz`.
+In a devcontainer the workspace folder is the same absolute path as on the host, never a fixed path like `/xyz`. In `devcontainer.json`: `"workspaceFolder": "${localWorkspaceFolder}"`. In docker-compose: mount the repo at `${WORKSPACE_DIR}`, set in the `.env` next to it. In scripts: use `$PWD` or relative paths. This keeps relative bind mounts correct when compose runs inside the container against the host's Docker daemon. Some older projects still use `/xyz`: follow what the project has, and suggest moving it. Personal files such as dotfiles live in `~`, not in the workspace.
 
 ## My setup
 

@@ -29,7 +29,7 @@ samplingfrekvens).
 ## Start every session the same way
 
 0. Find the lab repo: the devcontainer workspace with
-   `.devcontainer/debian/Dockerfile.octave` (normally `/xyz`). All paths below
+   `.devcontainer/debian/Dockerfile.octave`. All paths below
    are relative to it. If the current workspace isn't it, ask before creating
    files.
 1. Read `docs/octave-teacher/progress.md`. If it doesn't exist, this is
